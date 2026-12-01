@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "models" / "resnet18_baseline_best.pth"
 
-THRESHOLD = 0.695665
+THRESHOLD = 0.625665
 DEVICE = torch.device("cpu")
 
 st.set_page_config(
@@ -25,11 +25,30 @@ st.set_page_config(
     layout="centered"
 )
 
+#--------------------------------------------------
+# Humber Polytechnic - Group 5
+#--------------------------------------------------
+
+st.markdown(
+"""
+<div style="text-align: center; padding: 15px 0;">
+<h2 style="color: #1E3A5F; margin-bottom: 5px;">
+HUMBER POLYTECHNIC
+</h2>
+<h4 style="color: #555; margin-top: 5px;">
+Cybersecurity Capstone Project | Group 5
+</h4>
+<hr>
+</div>
+""",
+unsafe_allow_html=True
+)
+
 st.title("👁️ Iris Presentation Attack Detection")
 
 st.write(
-    "Upload an iris image or capture an image using your webcam "
-    "to run the presentation attack detection model."
+"Upload an iris image or capture an image using your webcam "
+"to run the presentation attack detection model."
 )
 
 # --------------------------------------------------
