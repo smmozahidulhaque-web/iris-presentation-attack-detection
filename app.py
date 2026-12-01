@@ -31,15 +31,15 @@ st.set_page_config(
 
 st.markdown(
 """
-<div style="text-align: center; padding: 15px 0;">
-<h2 style="color: #1E3A5F; margin-bottom: 5px;">
+<div style="text-align: center; padding: 0px; margin: 0px;">
+<h2 style="          color: #1E3A5F;          margin: 0px 0px 2px 0px;          padding: 0px;      ">
 HUMBER POLYTECHNIC
 </h2>
-<h4 style="color: #555; margin-top: 5px;">
+<h4 style="          color: #555;          margin: 0px;          padding: 0px;      ">
 Cybersecurity Capstone Project | Group 5
 </h4>
-<hr>
 </div>
+<hr style="margin-top: 10px; margin-bottom: 15px;">
 """,
 unsafe_allow_html=True
 )
