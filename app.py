@@ -145,51 +145,13 @@ def display_prediction(attack_score, bonafide_score):
         "prove identity, liveness, or secure authentication."
     )
 
-
 # --------------------------------------------------
-# 6. Upload iris image
-# --------------------------------------------------
-
-st.header("1. Upload Iris Image")
-
-uploaded_file = st.file_uploader(
-    "Choose an iris image",
-    type=["png", "jpg", "jpeg", "bmp"],
-    key="iris_upload"
-)
-
-if uploaded_file is not None:
-
-    try:
-
-        image = Image.open(uploaded_file)
-        image.verify()
-
-        uploaded_file.seek(0)
-        image = Image.open(uploaded_file).convert("RGB")
-
-        st.image(
-            image,
-            caption="Uploaded iris image",
-            width=350
-        )
-
-        attack_score, bonafide_score = predict_image(image)
-
-        display_prediction(attack_score, bonafide_score)
-
-    except Exception as error:
-
-        st.error(f"Upload prediction error: {error}")
-
-
-# --------------------------------------------------
-# 7. Webcam eye detection
+# 6. Webcam eye detection
 # --------------------------------------------------
 
 st.divider()
 
-st.header("2. Live Camera Eye Detection")
+st.header("1. Live Camera Eye Detection")
 
 st.write(
     "Position your eye in front of the camera and capture an image."
@@ -306,3 +268,41 @@ if camera_file is not None:
         st.error(
             f"Camera processing error: {error}"
         )
+
+# --------------------------------------------------
+# 7. Upload iris image
+# --------------------------------------------------
+
+st.header("2. Upload Iris Image")
+
+uploaded_file = st.file_uploader(
+    "Choose an iris image",
+    type=["png", "jpg", "jpeg", "bmp"],
+    key="iris_upload"
+)
+
+if uploaded_file is not None:
+
+    try:
+
+        image = Image.open(uploaded_file)
+        image.verify()
+
+        uploaded_file.seek(0)
+        image = Image.open(uploaded_file).convert("RGB")
+
+        st.image(
+            image,
+            caption="Uploaded iris image",
+            width=350
+        )
+
+        attack_score, bonafide_score = predict_image(image)
+
+        display_prediction(attack_score, bonafide_score)
+
+    except Exception as error:
+
+        st.error(f"Upload prediction error: {error}")
+
+
